@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forge CLI — LinkedIn Thumbnail</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    margin: 0;
+    width: 1200px;
+    height: 630px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Decorative grid background */
+  .bg-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+      linear-gradient(rgba(88, 166, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(88, 166, 255, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 1;
+  }
+
+  .bg-glow {
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(210, 153, 34, 0.25) 0%, transparent 70%);
+    filter: blur(40px);
+    z-index: 1;
+  }
+
+  .card {
+    position: relative;
+    z-index: 10;
+    width: 940px;
+    height: 520px;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(88, 166, 255, 0.25);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Accent border top */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #58a6ff 0%, #d29922 50%, #f78166 100%);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    z-index: 20;
+  }
+
+  /* Forge logo mark (abstract F: hammer-anvil) */
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .logo-mark {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #58a6ff 0%, #d29922 45%, #f78166 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px -5px rgba(210, 153, 34, 0.4);
+    font-weight: 900;
+    font-size: 32px;
+    color: #0f172a;
+  }
+
+  .logo-text {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #ffffff;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(88, 166, 255, 0.1);
+    border: 1px solid rgba(88, 166, 255, 0.3);
+    color: #58a6ff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  h1 {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.05;
+    color: #ffffff;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+  }
+
+  h1 .highlight {
+    background: linear-gradient(90deg, #58a6ff 0%, #d29922 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  p.subtitle {
+    font-size: 20px;
+    color: #94a3b8;
+    line-height: 1.4;
+    margin-bottom: 36px;
+    max-width: 700px;
+    font-weight: 400;
+  }
+
+  .features {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+
+  .feature {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(71, 85, 105, 0.4);
+    border-radius: 12px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .feature .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #58a6ff;
+    box-shadow: 0 0 12px #58a6ff;
+  }
+
+  .feature span {
+    font-size: 14px;
+    color: #e2e8f0;
+    font-weight: 500;
+  }
+
+  .cta {
+    background: linear-gradient(90deg, #58a6ff 0%, #d29922 100%);
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 16px;
+    padding: 14px 32px;
+    border-radius: 12px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 30px -10px rgba(210, 153, 34, 0.4);
+    transition: transform 0.2s;
+    display: inline-block;
+  }
+
+  .cta:hover {
+    transform: translateY(-2px);
+  }
+
+  .repo {
+    position: absolute;
+    bottom: 28px;
+    right: 48px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .repo a { color: #58a6ff; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <div class="card">
+    <div class="logo">
+      <div class="logo-mark">F</div>
+      <div class="logo-text">FORGE</div>
+    </div>
+
+    <div class="badge">Open Source AI Coding Agent</div>
+
+    <h1>Build faster with <span class="highlight">Forge CLI</span></h1>
+
+    <p class="subtitle">
+      Model-agnostic terminal coding agent. Works with Claude, GPT, Ollama, OpenRouter — bring your own key.
+      Git-undo, diff approvals, plan mode, MCP servers, subagents, and persistent sessions.
+    </p>
+
+    <div class="features">
+      <div class="feature"><div class="dot"></div><span>Any LLM provider</span></div>
+      <div class="feature"><div class="dot"></div><span>Git-undo (covers bash)</span></div>
+      <div class="feature"><div class="dot"></div><span>Per-edit diff approval</span></div>
+      <div class="feature"><div class="dot"></div><span>MCP + subagents</span></div>
+    </div>
+
+    <button class="cta">Star on GitHub →</button>
+
+    <div class="repo">
+      github.com/omkar87796-sudo/forge-cli
+    </div>
+  </div>
+</body>
+</html>
