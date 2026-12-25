@@ -122,7 +122,8 @@ cat error.log | forge run "explain this error"                    # (stdin pipin
 
 ## Known v1 limits (roadmap)
 
-- No MCP servers yet (v1.1), no subagents/derby mode (v1.2), no desktop app.
-- Undo needs a git repo in the cwd (Forge tells you if it's off).
-- Model picker lists `/v1/models`; Anthropic-native API speaks a different protocol —
-  use an OpenAI-compatible gateway (OpenRouter, LiteLLM) for Claude models.
+- Desktop app — Forge is CLI/TUI only for now
+- Undo needs a git repo in the cwd (Forge tells you if it's off)
+- Model picker lists `/v1/models`; Anthropic-native API speaks a different protocol — use an OpenAI-compatible gateway (OpenRouter, LiteLLM) for Claude models
+
+Already built: OpenAI-compatible + native Anthropic backends, MCP servers (stdio), subagents (`/swarm`), LSP integration, PTY interactive sessions, git-snapshot undo, per-edit diff approval, plan mode, persistent SQLite sessions, headless `run` mode.
