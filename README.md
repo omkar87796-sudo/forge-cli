@@ -1,3 +1,5 @@
+![Forge logo](logo.svg)
+
 # Forge — your personal terminal coding agent
 
 **Forge** is a fast, model-agnostic AI coding agent for the terminal, built in Python + Textual.
