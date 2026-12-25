@@ -1,4 +1,6 @@
-![Forge logo](logo.svg)
+<div align="center">
+  <img src="logo.svg" alt="Forge logo" width="200"/>
+</div>
 
 # Forge — your personal terminal coding agent
 
