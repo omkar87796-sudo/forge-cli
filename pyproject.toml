@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forge"
+version = "1.0.0"
+description = "Forge — a fast, model-agnostic terminal coding agent. Bring your own key or local model."
+requires-python = ">=3.10"
+dependencies = [
+    "textual>=0.60",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+forge = "forge.cli:main"
+
+[tool.setuptools]
+packages = ["forge"]

@@ -1,0 +1,29 @@
+# Example Forge config — copy to ~/.config/forge/config.yaml
+# (running `forge` once creates it with defaults)
+
+provider:
+  backend: openai_compatible   # "openai_compatible" | "anthropic"
+  base_url: http://localhost:11434/v1   # Ollama. LM Studio: http://localhost:1234/v1 · OpenRouter: https://openrouter.ai/api/v1 · OpenAI: https://api.openai.com/v1
+  api_key: ""                            # leave empty for local servers; set for OpenAI/OpenRouter/Anthropic
+  model: ""                              # e.g. llama3.1:8b — run `forge models` to list
+  temperature: 0.2
+  timeout: 120
+
+agent:
+  max_turns: 25
+  max_budget_usd: 0.0        # 0 = unlimited; set e.g. 2.00 to cap spend per session
+  price_in_per_1m: 0.0       # USD per 1M input tokens (for /cost estimates)
+  price_out_per_1m: 0.0
+  confirm_edits: true        # ask before write_file/edit_file (diff preview in TUI)
+  confirm_bash: true         # ask before shell commands; destructive-looking always asks
+  auto_approve_reads: true
+
+# Named profiles for mid-session switching with /model <name>
+models:
+  local:
+    base_url: http://localhost:11434/v1
+    model: qwen2.5-coder:7b
+  # cloud:
+  #   base_url: https://openrouter.ai/api/v1
+  #   model: anthropic/claude-sonnet-4
+  #   api_key: sk-or-...

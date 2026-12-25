@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+forge.egg-info/
+*.egg-info/
+.env
+.DS_Store
